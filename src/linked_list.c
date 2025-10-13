@@ -1,17 +1,14 @@
 #include "main.h"
 #include "linked_list_api.h"
 
-void push_node(Node **list, Node **bottom_of_list, int data)
+void push_node(Node **list, int data)
 {
 
     Node *node = malloc(sizeof(Node));
     node->next = (*list);
     node->data = data;
 
-    if (*list == NULL)
-    {
-        *bottom_of_list = node;
-    }
+    
     (*list) = node;
 }
 
@@ -29,7 +26,7 @@ void print_list(Node *list)
     }
 }
 
-bool delete_node(Node **list, Node **bottom_of_list, int value)
+bool delete_node(Node **list,  int value)
 {
     Node *prev = NULL;
     Node *cur = *list;
@@ -49,10 +46,7 @@ bool delete_node(Node **list, Node **bottom_of_list, int value)
     {
         if (cur->data == value)
         {
-            if (cur->next == NULL)
-            {
-                *bottom_of_list = prev;
-            }
+            
             prev->next = cur->next;
             free(cur);
 

@@ -5,7 +5,7 @@ INC_DIR = inc
 OUT_DIR = output
 TARGET = $(OUT_DIR)/program
 
-SOURCES = $(SRC_DIR)/main.c $(SRC_DIR)/linked_list.c $(SRC_DIR)/double_linked_list.c 
+SOURCES = $(SRC_DIR)/main.c $(SRC_DIR)/linked_list.c $(SRC_DIR)/double_linked_list.c $(SRC_DIR)/ring_buffer.c 
 OBJECTS=$(SOURCES:$(SRC_DIR)/%.c=$(OUT_DIR)/%.o)
 HEADERS = $(wildcard $(INC_DIR)/*.h)
 
